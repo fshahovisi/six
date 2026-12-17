@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمون بازی‌محور علوم تجربی ششم — درس ۱ تا ۳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Cheerful sky-blue boy-friendly palette in Sticker style */
+      --background: #eef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3f2ff;
+      --surface-container-high: #cde7ff;
+
+      /* Ink */
+      --on-surface: #0f2942;
+      --on-surface-variant: #3b5978;
+
+      /* Rules */
+      --outline: #6c92b8;
+      --outline-variant: #c4ddf5;
+
+      /* Accents */
+      --primary: #0069c2;
+      --on-primary: #ffffff;
+      --primary-container: #bae0ff;
+      --on-primary-container: #0f2942;
+      --secondary: #4338ca;
+      --on-secondary: #ffffff;
+      --secondary-container: #e0e7ff;
+      --tertiary: #f59e0b;
+      --tertiary-bright: #38bdf8;
+      --gold-deep: #b45309;
+      --gold-bg: #fef3c7;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --focus: #0069c2;
+
+      /* Data & visual tones */
+      --data-1: #0069c2;
+      --data-2: #4338ca;
+      --data-3: #38bdf8;
+      --data-4: #f59e0b;
+      --data-context: #b8d2ec;
+      --space-dark: #102a43;
+      --crater-brown: #8c5a3c;
+      --crater-tan: #d9b08c;
+      --leaf-green: #16a34a;
+      --wood-brown: #9a5b32;
+      --metal-silver: #94a3b8;
+      --metal-copper: #d97706;
+      --metal-lead: #475569;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Tinted Shadows & Motion */
+      --shadow-sky: 0 6px 20px rgb(0 105 194 / 0.15);
+      --shadow-sky-deep: 0 12px 30px rgb(0 105 194 / 0.28);
+      --shadow-indigo: 0 6px 20px rgb(67 56 202 / 0.16);
+      --shadow-gold: 0 6px 20px rgb(245 158 11 / 0.22);
+      --shadow-green: 0 6px 20px rgb(21 128 61 / 0.20);
+      --shadow-red: 0 6px 20px rgb(197 48 48 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--background);
+      min-height: 100vh;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Subtle uncluttered fantasy boy-themed sky background */
+    .sky-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+    .sky-bg-layer svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      min-height: 100vh;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top HUD Header */
+    .top-hud {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .hud-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .pill-attempt {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 2px solid var(--secondary-container);
+      user-select: none;
+    }
+    .pill-coins {
+      background: var(--gold-bg);
+      color: var(--gold-deep);
+      box-shadow: var(--shadow-gold);
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .pill-coins.bump {
+      transform: scale(1.12);
+    }
+    .pill-student {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Main Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      animation: popIn var(--dur-long) var(--ease-out);
+    }
+    .card-indigo { box-shadow: var(--shadow-indigo); }
+    .card-gold { box-shadow: var(--shadow-gold); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Display & Headlines */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .lead-text {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Buttons (Pills everywhere) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.65rem 1.45rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:focus-visible, input:focus-visible, .option-btn:focus-visible, .select-card:focus-visible, .drag-tile:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-indigo);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-success {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-green);
+    }
+
+    /* Login Grid */
+    .login-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 1.2rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      outline: 3px solid var(--primary-container);
+      outline-offset: 0;
+    }
+
+    .inline-msg {
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .inline-msg.error {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 2px solid var(--error-border);
+    }
+    .inline-msg.success {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 2px solid var(--positive-border);
+    }
+    .inline-msg.info {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .login-visual-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: center;
+    }
+    .stage-preview-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .stage-chip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .teacher-attempt-box {
+      background: var(--secondary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Quiz Header & Progress */
+    .quiz-progress-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .stage-pill {
+      padding: 0.45rem 0.5rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .stage-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .stage-pill.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lollipop-track {
+      flex: 1;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+    }
+    .lollipop-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary-bright);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-counter {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Question Card */
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .q-lesson-tag {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .q-text {
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Stage 1 Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      min-height: 60px;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .option-btn.correct .option-badge {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+    .option-btn.wrong .option-badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Stage 2 True/False + Visual */
+    .visual-stage-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      overflow: hidden;
+    }
+    .visual-stage-box svg {
+      max-width: 100%;
+      height: auto;
+      max-height: 210px;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tf-btn {
+      min-height: 68px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+    }
+    .tf-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .tf-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+
+    /* Stage 3 Multi-Card Selection */
+    .cards-hint {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: var(--space-md);
+    }
+    .multi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .select-card {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+      text-align: right;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-height: 82px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-card:hover:not(:disabled) { transform: var(--lift); }
+    .select-card.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .select-card.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .select-card.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .card-check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      font-size: 0.85rem;
+    }
+    .select-card.selected .card-check-dot {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .select-card.correct .card-check-dot {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .select-card.wrong .card-check-dot {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Stage 4 Diverse Lab Tasks */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .order-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+    }
+    .order-item.correct { background: var(--positive-bg); border-color: var(--positive); color: var(--positive); }
+    .order-item.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+    .order-num {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .order-arrows {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .mini-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .mini-icon-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-btn {
+      min-height: 54px;
+      padding: 0.65rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .match-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .match-btn.paired {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .match-btn.correct { border-color: var(--positive); background: var(--positive-bg); color: var(--positive); }
+    .match-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+
+    .sort-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sort-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .sort-toggle-group {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .bin-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .bin-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .bin-btn.correct { background: var(--positive); border-color: var(--positive); color: var(--on-primary); }
+    .bin-btn.wrong { background: var(--error); border-color: var(--error); color: var(--on-error); }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Stage 5 Drag & Drop Fill-in-the-blank */
+    .dnd-sentence-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 2.1;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+      text-align: center;
+    }
+    .drop-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 145px;
+      min-height: 46px;
+      padding: 0.2rem 1rem;
+      margin: 0 0.35rem;
+      border-radius: var(--rounded);
+      border: 3px dashed var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .drop-blank.drag-over {
+      background: var(--primary-container);
+      transform: scale(1.06);
+    }
+    .drop-blank.filled {
+      border-style: solid;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .drop-blank.correct {
+      border-color: var(--positive);
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .drop-blank.wrong {
+      border-color: var(--error);
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .drag-tiles-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .drag-tile {
+      min-height: 68px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-micro) var(--ease-out);
+    }
+    .drag-tile:hover:not(:disabled) { transform: var(--lift); background: var(--primary-container); }
+    .drag-tile:active { cursor: grabbing; }
+    .drag-tile.used {
+      opacity: 0.35;
+      border-style: dashed;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Feedback Box */
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-panel.correct {
+      background: var(--positive-bg);
+      border: 2px solid var(--positive-border);
+      color: var(--on-surface);
+    }
+    .feedback-panel.wrong {
+      background: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--on-surface);
+    }
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feedback-panel.correct .feedback-title { color: var(--positive); }
+    .feedback-panel.wrong .feedback-title { color: var(--error); }
+    .feedback-explain {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Navigation Row */
+    .quiz-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--surface-container);
+    }
+
+    /* Report Card & Rewards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+    }
+    .stat-card.stat-green { box-shadow: var(--shadow-green); }
+    .stat-card.stat-red { box-shadow: var(--shadow-red); }
+    .stat-card.stat-gold { box-shadow: var(--shadow-gold); }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.35rem;
+    }
+    .stat-value {
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-card.stat-green .stat-value { color: var(--positive); }
+    .stat-card.stat-red .stat-value { color: var(--error); }
+    .stat-card.stat-gold .stat-value { color: var(--gold-deep); }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .reward-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-md);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .reward-card.unlocked:hover {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .reward-card.tier-match {
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-gold);
+    }
+    .reward-card.chosen {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      box-shadow: var(--shadow-green);
+    }
+    .reward-card.locked {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+      transform: none;
+    }
+    .reward-tier-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .reward-card.locked .reward-tier-pill {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .reward-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* Central Prize Spotlight Stage */
+    .prize-spotlight {
+      position: relative;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      margin-bottom: var(--space-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-gold);
+      animation: prizeZoom var(--dur-long) var(--ease-bounce);
+    }
+    @keyframes prizeZoom {
+      0% { opacity: 0; transform: scale(0.55); }
+      70% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .spotlight-rays {
+      position: absolute;
+      inset: -40%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgb(245 158 11 / 0.14) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      animation: spinSlow 16s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spotlight-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .spotlight-icon-wrap {
+      width: 136px;
+      height: 136px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-gold);
+      display: grid;
+      place-items: center;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Share Panel */
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .share-preview-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+      margin-top: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      text-align: center;
+      padding: var(--space-md) 0 var(--space-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lesson animations inside SVGs */
+    @keyframes dropFall {
+      0% { transform: translateY(-24px); opacity: 0.3; }
+      75% { transform: translateY(6px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .svg-anim-fall { animation: dropFall 2s var(--ease-out) infinite; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+    .svg-anim-wave { animation: wavePulse 2s ease-in-out infinite; }
+
+    @keyframes chuteSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .svg-anim-sway { transform-origin: center top; animation: chuteSway 2.4s ease-in-out infinite; }
+
+    @keyframes planeFly {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-8px, -4px); }
+    }
+    .svg-anim-plane { animation: planeFly 2.6s ease-in-out infinite; }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .login-grid { grid-template-columns: 1fr; }
+      .stats-grid, .rewards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-lg); }
+      .card { padding: var(--space-lg) var(--space-md); }
+      .options-list, .multi-cards-grid, .tf-grid, .match-grid, .drag-tiles-row {
+        grid-template-columns: 1fr;
+      }
+      .stage-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .stage-pill { font-size: 0.7rem; padding: 0.35rem 0.2rem; }
+      .quiz-nav-row { flex-direction: column-reverse; align-items: stretch; }
+      .share-actions { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Boy-Friendly Fantasy Science Sky Background -->
+  <div class="sky-bg-layer" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="130" r="36" fill="var(--primary-container)" />
+      <circle cx="1060" cy="170" r="54" fill="var(--primary-container)" />
+      <circle cx="960" cy="640" r="42" fill="var(--secondary-container)" />
+      <path d="M240 620 L255 585 L270 620 L305 635 L270 650 L255 685 L240 650 L205 635 Z" fill="var(--primary-container)" />
+      <path d="M880 110 L890 85 L900 110 L925 120 L900 130 L890 155 L880 130 L855 120 Z" fill="var(--gold-bg)" />
+      <ellipse cx="620" cy="110" rx="90" ry="22" fill="var(--surface-container)" />
+      <circle cx="380" cy="240" r="8" fill="var(--tertiary-bright)" />
+      <circle cx="770" cy="520" r="10" fill="var(--primary-container)" />
+      <path d="M120 420 Q180 380 240 420 T360 420" stroke="var(--outline-variant)" stroke-width="4" fill="none" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <canvas id="confetti-canvas" class="hidden" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Persistent Top HUD -->
+    <header class="top-hud">
+      <div class="brand-group">
+        <div class="brand-badge-icon" aria-hidden="true">
+          <i data-lucide="rocket"></i>
+        </div>
+        <div>
+          <div class="brand-title">باشگاه قهرمانان علوم ششم</div>
+          <div class="brand-sub">درس ۱ تا ۳ (صفحات ۲ تا ۲۴ کتاب درسی)</div>
+        </div>
+      </div>
+
+      <div class="hud-pills">
+        <span id="hud-student-pill" class="pill pill-student hidden">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span id="hud-student-text"></span>
+        </span>
+        <span id="hud-attempt-pill" class="pill pill-attempt" title="شماره ورود دانش‌آموز (غیرقابل تغییر)">
+          <i data-lucide="lock" aria-hidden="true"></i>
+          <span id="hud-attempt-text">تلاش اول</span>
+        </span>
+        <span id="hud-coins-pill" class="pill pill-coins">
+          <i data-lucide="coins" aria-hidden="true"></i>
+          <span id="hud-coins-text">۰ سکه</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Teacher Shared Report Viewer (only shown when #karnameh= is present in URL) -->
+    <section id="screen-shared-view" class="card hidden">
+      <h2 class="section-title">کارنامه اشتراک‌گذاری شده دانش‌آموز (نمای معلم)</h2>
+      <div id="shared-view-content"></div>
+      <div style="margin-top: var(--space-lg);">
+        <button type="button" class="btn btn-primary" onclick="closeSharedView()">ورود به آزمون جدید</button>
+      </div>
+    </section>
+
+    <!-- Screen 1: Login -->
+    <main id="screen-login" class="card">
+      <div class="login-grid">
+        <div>
+          <h1 class="display-title">ماجراجویی بزرگ <em>علوم ششم</em>!</h1>
+          <p class="lead-text">
+            پسر قهرمان! آماده یک مأموریت علمی از شهاب‌سنگ‌ها تا کارخانه کاغذسازی و دنیای فلزها و اسیدها هستی؟ در ۳۰ ایستگاه علمی امتیاز و سکه جمع کن و جایزه ویژه خودت را ببر!
+          </p>
+
+          <form id="login-form" class="form-stack" onsubmit="handleStartQuiz(event)" novalidate>
+            <div class="field-group">
+              <label for="input-fullname" class="field-label">نام و نام خانوادگی دانش‌آموز</label>
+              <input id="input-fullname" type="text" class="pill-input" placeholder="مثال: علی رضایی" autocomplete="name">
+            </div>
+
+            <div class="field-group">
+              <label for="input-class" class="field-label">نام کلاس</label>
+              <input id="input-class" type="text" class="pill-input" placeholder="مثال: ششم الف">
+            </div>
+
+            <div class="teacher-attempt-box" aria-live="polite">
+              <span>شمارنده خودکار ورود (جهت مشاهده معلم):</span>
+              <span id="login-attempt-badge">تلاش اول</span>
+            </div>
+
+            <div id="login-error" class="inline-msg error hidden" role="alert"></div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>شروع مأموریت ۳۰ سؤالی</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="login-visual-box">
+          <!-- Hero Science Illustration -->
+          <svg viewBox="0 0 300 220" width="260" height="190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="160" width="260" height="36" rx="18" fill="var(--primary-container)" />
+            <!-- Planet & Crater -->
+            <circle cx="80" cy="85" r="44" fill="var(--tertiary-bright)" />
+            <ellipse cx="68" cy="74" rx="12" ry="7" fill="var(--primary)" opacity="0.35" />
+            <ellipse cx="95" cy="98" rx="9" ry="5" fill="var(--primary)" opacity="0.35" />
+            <!-- Meteorite flying -->
+            <g class="svg-anim-fall">
+              <path d="M135 28 L168 58" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" />
+              <circle cx="170" cy="60" r="14" fill="var(--crater-brown)" />
+            </g>
+            <!-- Science Flask -->
+            <path d="M195 100 L215 100 L232 148 Q236 160 222 160 L188 160 Q174 160 178 148 Z" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="4" />
+            <path d="M185 135 L225 135 L231 150 Q233 157 222 157 L188 157 Q177 157 179 150 Z" fill="var(--positive)" opacity="0.8" />
+            <circle cx="203" cy="122" r="5" fill="var(--tertiary)" />
+            <!-- Football Star Badge -->
+            <circle cx="255" cy="60" r="22" fill="var(--gold-bg)" stroke="var(--tertiary)" stroke-width="3" />
+            <path d="M255 46 L259 55 L269 56 L261 63 L263 72 L255 67 L247 72 L249 63 L241 56 L251 55 Z" fill="var(--tertiary)" />
+          </svg>
+
+          <div class="stage-preview-list">
+            <div class="stage-chip">مرحله ۱: ۴ گزینه‌ای (۱–۵)</div>
+            <div class="stage-chip">مرحله ۲: درست/نادرست (۶–۱۰)</div>
+            <div class="stage-chip">مرحله ۳: کارت‌های طلایی (۱۱–۱۵)</div>
+            <div class="stage-chip">مرحله ۴ و ۵: آزمایش و جاخالی (۱۶–۳۰)</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Screen 2: Quiz Arena -->
+    <section id="screen-quiz" class="hidden" aria-live="polite">
+      <div class="quiz-progress-panel">
+        <div class="stage-tabs" id="stage-tabs">
+          <div class="stage-pill" data-stage="1">مرحله ۱ (۱-۵)</div>
+          <div class="stage-pill" data-stage="2">مرحله ۲ (۶-۱۰)</div>
+          <div class="stage-pill" data-stage="3">مرحله ۳ (۱۱-۱۵)</div>
+          <div class="stage-pill" data-stage="4">مرحله ۴ (۱۶-۲۰)</div>
+          <div class="stage-pill" data-stage="5">مرحله ۵ (۲۱-۳۰)</div>
+        </div>
+        <div class="progress-row">
+          <div class="lollipop-track">
+            <div id="quiz-progress-fill" class="lollipop-fill"></div>
+          </div>
+          <div id="quiz-progress-text" class="progress-counter">سؤال ۱ از ۳۰</div>
+        </div>
+      </div>
+
+      <article class="card" id="question-card" style="margin-top: var(--space-md);">
+        <div class="q-meta-row">
+          <span id="q-stage-tag" class="q-tag">مرحله ۱ — چهارگزینه‌ای</span>
+          <span id="q-lesson-tag" class="q-lesson-tag">درس اول: شهاب‌سنگ‌ها</span>
+        </div>
+
+        <h2 id="q-prompt" class="q-text"></h2>
+
+        <!-- Dynamic interactive container -->
+        <div id="q-interactive-area"></div>
+
+        <!-- Feedback & Explanation -->
+        <div id="q-feedback-box" class="feedback-panel hidden">
+          <div id="q-feedback-title" class="feedback-title"></div>
+          <p id="q-feedback-explain" class="feedback-explain"></p>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="quiz-nav-row">
+          <button type="button" id="btn-prev-q" class="btn btn-soft" onclick="goPrevQuestion()">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+            <span>سؤال قبلی</span>
+          </button>
+
+          <button type="button" id="btn-next-q" class="btn btn-primary" onclick="goNextQuestion()">
+            <span id="btn-next-label">سؤال بعدی</span>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Screen 3: Final Report Card & Rewards -->
+    <section id="screen-report" class="hidden">
+      <div class="card" style="margin-bottom: var(--space-lg);">
+        <div class="q-meta-row">
+          <span class="q-tag">کارنامه نهایی آزمون علوم ششم</span>
+          <span id="report-attempt-tag" class="q-lesson-tag">تلاش اول</span>
+        </div>
+        <h2 class="display-title" style="margin-bottom: var(--space-xs);">آفرین <em id="report-student-name"></em> قهرمان!</h2>
+        <p id="report-student-meta" class="lead-text" style="margin-bottom: var(--space-lg);"></p>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-green">
+            <div class="stat-label">پاسخ‌های درست</div>
+            <div id="stat-correct" class="stat-value">۰</div>
+          </div>
+          <div class="stat-card stat-red">
+            <div class="stat-label">پاسخ‌های نادرست</div>
+            <div id="stat-wrong" class="stat-value">۰</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">نمره نهایی (از ۲۰)</div>
+            <div id="stat-score" class="stat-value">۰</div>
+          </div>
+          <div class="stat-card stat-gold">
+            <div class="stat-label">کل سکه‌های جمع‌شده</div>
+            <div id="stat-coins" class="stat-value">۰</div>
+          </div>
+        </div>
+
+        <!-- Central Spotlight for Chosen Prize -->
+        <div id="prize-spotlight" class="prize-spotlight hidden">
+          <div class="spotlight-rays" aria-hidden="true"></div>
+          <div class="spotlight-content">
+            <span class="pill pill-coins">جایزه انتخاب‌شده شما قفل و ثبت شد!</span>
+            <div id="spotlight-icon" class="spotlight-icon-wrap"></div>
+            <h3 id="spotlight-title" class="section-title" style="margin: 0;"></h3>
+            <p id="spotlight-desc" class="lead-text" style="margin: 0;"></p>
+          </div>
+        </div>
+
+        <h3 class="section-title">جدول جوایز بر اساس سکه</h3>
+        <p id="reward-instruction" class="lead-text" style="margin-bottom: var(--space-md);">
+          بر اساس سکه‌هایی که جمع کردی، فقط <strong>یک جایزه</strong> را انتخاب کن! پس از انتخاب، بقیه جوایز قفل می‌شوند.
+        </p>
+
+        <div id="rewards-grid" class="rewards-grid"></div>
+      </div>
+
+      <!-- Share Report Card with Teacher -->
+      <div class="card card-indigo">
+        <h3 class="section-title">ارسال و اشتراک‌گذاری کارنامه برای معلم</h3>
+        <p class="lead-text" style="margin-bottom: var(--space-md);">
+          می‌توانی تصویر کارنامه را دانلود کنی یا گزارش کامل خودت (همراه با شماره تلاش) را از طریق پیام‌رسان بله یا لینک برای معلم بفرستی.
+        </p>
+
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" onclick="downloadReportPng()">
+            <i data-lucide="image-down" aria-hidden="true"></i>
+            <span>دانلود تصویر PNG کارنامه</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="shareViaBale()">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span>اشتراک‌گذاری در پیام‌رسان بله</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="copyReportLink()">
+            <i data-lucide="link" aria-hidden="true"></i>
+            <span>کپی لینک کارنامه</span>
+          </button>
+        </div>
+
+        <div id="share-status-box" class="inline-msg success hidden" role="status"></div>
+        <div id="share-preview-box" class="share-preview-box hidden"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      تهیه و تنظیم: فروزان شاه اویسی
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       PERSIAN NUMBERS & HELPERS
+    ================================================================ */
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toFa(num) {
+      return String(num).replace(/\d/g, function (d) {
+        return PERSIAN_DIGITS[Number(d)];
+      });
+    }
+
+    function attemptOrdinalFa(n) {
+      const ordinals = [
+        ``,
+        `تلاش اول`,
+        `تلاش دوم`,
+        `تلاش سوم`,
+        `تلاش چهارم`,
+        `تلاش پنجم`,
+        `تلاش ششم`,
+        `تلاش هفتم`,
+        `تلاش هشتم`,
+        `تلاش نهم`,
+        `تلاش دهم`,
+        `تلاش یازدهم`,
+        `تلاش دوازدهم`,
+        `تلاش سیزدهم`,
+        `تلاش چهاردهم`,
+        `تلاش پانزدهم`
+      ];
+      if (n >= 1 && n < ordinals.length) return ordinals[n];
+      return `تلاش ` + toFa(n) + `ام`;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ================================================================
+       CUSTOM REALISTIC / ANIMATED LESSON & REWARD SVGS
+    ================================================================ */
+    function getVisualSvg(key) {
+      if (key === `ocean_meteor`) {
+        return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="360" height="190" rx="16" fill="var(--space-dark)" />
+          <circle cx="55" cy="35" r="3" fill="var(--gold-bg)" />
+          <circle cx="310" cy="45" r="4" fill="var(--gold-bg)" />
+          <!-- Ocean Waves -->
+          <path class="svg-anim-wave" d="M0 130 Q45 110 90 130 T180 130 T270 130 T360 130 L360 190 L0 190 Z" fill="var(--primary)" />
+          <path d="M0 148 Q45 134 90 148 T180 148 T270 148 T360 148 L360 190 L0 190 Z" fill="var(--tertiary-bright)" opacity="0.55" />
+          <!-- Splash & Meteor -->
+          <g class="svg-anim-fall">
+            <line x1="120" y1="22" x2="168" y2="95" stroke="var(--tertiary)" stroke-width="8" stroke-linecap="round" />
+            <circle cx="172" cy="102" r="16" fill="var(--crater-brown)" />
+          </g>
+          <path d="M140 125 Q172 82 204 125" stroke="var(--surface-container-low)" stroke-width="5" fill="none" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (key === `parachute`) {
+        return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="360" height="190" rx="16" fill="var(--primary-container)" />
+          <ellipse cx="75" cy="48" rx="38" ry="14" fill="var(--surface-container-low)" />
+          <ellipse cx="290" cy="62" rx="44" ry="16" fill="var(--surface-container-low)" />
+          <!-- Air resistance arrows pointing UP -->
+          <path d="M90 165 L90 120 M80 132 L90 118 L100 132" stroke="var(--primary)" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M270 165 L270 120 M260 132 L270 118 L280 132" stroke="var(--primary)" stroke-width="4" fill="none" stroke-linecap="round" />
+          <g class="svg-anim-sway">
+            <path d="M130 72 C130 22, 230 22, 230 72 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3" />
+            <line x1="135" y1="72" x2="176" y2="128" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="225" y1="72" x2="184" y2="128" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="180" cy="126" r="9" fill="var(--secondary)" />
+            <rect x="172" y="135" width="16" height="22" rx="6" fill="var(--primary)" />
+          </g>
+        </svg>`;
+      }
+      if (key === `recycle_fibers`) {
+        return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="360" height="190" rx="16" fill="var(--surface-container-low)" />
+          <!-- Fresh long fibers -->
+          <rect x="24" y="34" width="90" height="122" rx="14" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="3" />
+          <line x1="42" y1="62" x2="96" y2="62" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" />
+          <line x1="42" y1="84" x2="96" y2="84" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" />
+          <line x1="42" y1="106" x2="96" y2="106" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" />
+          <!-- Arrow -->
+          <path d="M132 95 L168 95 M156 83 L170 95 L156 107" stroke="var(--primary)" stroke-width="5" fill="none" stroke-linecap="round" />
+          <!-- Middle -->
+          <rect x="184" y="48" width="66" height="94" rx="12" fill="var(--gold-bg)" stroke="var(--tertiary)" stroke-width="3" />
+          <line x1="198" y1="76" x2="234" y2="76" stroke="var(--gold-deep)" stroke-width="4" stroke-linecap="round" />
+          <line x1="202" y1="98" x2="230" y2="98" stroke="var(--gold-deep)" stroke-width="4" stroke-linecap="round" />
+          <!-- Arrow -->
+          <path d="M264 95 L286 95" stroke="var(--error)" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round" />
+          <!-- Short worn fibers -->
+          <rect x="294" y="64" width="46" height="62" rx="10" fill="var(--error-bg)" stroke="var(--error)" stroke-width="3" />
+          <line x1="306" y1="86" x2="324" y2="86" stroke="var(--error)" stroke-width="3" stroke-linecap="round" />
+          <line x1="312" y1="102" x2="328" y2="102" stroke="var(--error)" stroke-width="3" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (key === `aluminum_plane`) {
+        return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="360" height="190" rx="16" fill="var(--primary-container)" />
+          <ellipse cx="90" cy="142" rx="48" ry="16" fill="var(--surface-container-low)" />
+          <ellipse cx="265" cy="130" rx="52" ry="18" fill="var(--surface-container-low)" />
+          <g class="svg-anim-plane">
+            <path d="M75 95 L250 75 L295 50 L280 92 L245 104 L175 108 L135 142 L115 142 L135 106 L82 108 Z" fill="var(--surface-container-low)" stroke="var(--metal-silver)" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="155" cy="94" r="5" fill="var(--primary)" />
+            <circle cx="178" cy="92" r="5" fill="var(--primary)" />
+            <circle cx="201" cy="89" r="5" fill="var(--primary)" />
+          </g>
+        </svg>`;
+      }
+      if (key === `ph_lemon`) {
+        return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="360" height="190" rx="16" fill="var(--surface-container-low)" />
+          <!-- Beaker -->
+          <path d="M125 65 L125 152 Q125 166 139 166 L221 166 Q235 166 235 152 L235 65" fill="none" stroke="var(--outline)" stroke-width="4" />
+          <path d="M128 112 L232 112 L232 152 Q232 162 221 162 L139 162 Q128 162 128 152 Z" fill="var(--gold-bg)" />
+          <!-- Lemon slice -->
+          <circle cx="80" cy="130" r="24" fill="var(--tertiary)" />
+          <circle cx="80" cy="130" r="17" fill="var(--gold-bg)" />
+          <!-- pH Paper dipping in and turning RED -->
+          <g class="svg-anim-fall">
+            <rect x="170" y="24" width="20" height="72" rx="4" fill="var(--tertiary)" />
+            <rect x="170" y="88" width="20" height="44" rx="4" fill="var(--error)" />
+          </g>
+          <text x="275" y="102" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="16" fill="var(--error)">pH &lt; 7</text>
+        </svg>`;
+      }
+      return ``;
+    }
+
+    function getRewardSvg(id, size) {
+      const s = size || 72;
+      if (id === `boots`) {
+        return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 68 L18 44 L36 32 L54 52 L82 58 Q90 60 88 70 L18 70 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round" />
+          <rect x="20" y="70" width="66" height="8" rx="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="24" y="78" width="6" height="6" rx="2" fill="var(--on-surface)" />
+          <rect x="44" y="78" width="6" height="6" rx="2" fill="var(--on-surface)" />
+          <rect x="72" y="78" width="6" height="6" rx="2" fill="var(--on-surface)" />
+          <line x1="42" y1="44" x2="54" y2="54" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (id === `bike`) {
+        return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="66" r="16" fill="none" stroke="var(--on-surface)" stroke-width="4" />
+          <circle cx="74" cy="66" r="16" fill="none" stroke="var(--on-surface)" stroke-width="4" />
+          <path d="M26 66 L46 42 L66 42 L74 66 M46 42 L52 66 L26 66 M66 42 L62 28 L72 28 M40 36 L52 36" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>`;
+      }
+      if (id === `ball`) {
+        return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="34" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="4" />
+          <polygon points="50,34 64,44 59,60 41,60 36,44" fill="var(--on-surface)" />
+          <line x1="50" y1="34" x2="50" y2="16" stroke="var(--on-surface)" stroke-width="3" />
+          <line x1="64" y1="44" x2="82" y2="38" stroke="var(--on-surface)" stroke-width="3" />
+          <line x1="36" y1="44" x2="18" y2="38" stroke="var(--on-surface)" stroke-width="3" />
+          <line x1="59" y1="60" x2="72" y2="76" stroke="var(--on-surface)" stroke-width="3" />
+          <line x1="41" y1="60" x2="28" y2="76" stroke="var(--on-surface)" stroke-width="3" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 22 L68 22 L64 48 Q62 66 50 70 Q38 66 36 48 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3" />
+        <path d="M32 26 Q18 26 20 42 Q22 50 35 48" fill="none" stroke="var(--tertiary)" stroke-width="4" />
+        <path d="M68 26 Q82 26 80 42 Q78 50 65 48" fill="none" stroke="var(--tertiary)" stroke-width="4" />
+        <rect x="44" y="70" width="12" height="12" fill="var(--gold-deep)" />
+        <rect x="34" y="82" width="32" height="8" rx="4" fill="var(--on-surface)" />
+        <path d="M50 30 L53 38 L61 38 L55 43 L57 51 L50 46 L43 51 L45 43 L39 38 L47 38 Z" fill="var(--surface-container-low)" />
+      </svg>`;
+    }
+
+    /* ================================================================
+       30-QUESTION CURRICULUM DATA (6th Grade Science Lessons 1-3)
+    ================================================================ */
+    const QUESTIONS = [
+      // STAGE 1: Multiple Choice (Q1 - Q5)
+      {
+        id: 1, stage: 1, type: `mcq`, lesson: `درس ۱: زنگ علوم (شهاب‌سنگ)`,
+        prompt: `کدام عامل باعث می‌شود قطر دهانه و عمق گودال برخوردی شهاب‌سنگ بزرگ‌تر شود؟`,
+        options: [
+          `اندازه کوچک‌تر و سرعت کمتر شهاب‌سنگ`,
+          `سرعت برخورد بیشتر و جرم سنگین‌تر شهاب‌سنگ`,
+          `سنگ‌های بسیار سخت در سطح زمین`,
+          `وجود جوّ بسیار غلیظ در اطراف سیاره`
+        ],
+        correctIndex: 1,
+        explain: `هرچه جرم و سرعت برخورد شهاب‌سنگ بیشتر باشد، انرژی برخورد بالاتر رفته و گودال پهن‌تر و عمیق‌تر می‌شود.`
+      },
+      {
+        id: 2, stage: 1, type: `mcq`, lesson: `درس ۱: شهاب‌سنگ‌ها`,
+        prompt: `وقتی یک تکه سنگ آسمانی هنوز در فضا حرکت می‌کند و وارد جو زمین نشده است، چه نام دارد؟`,
+        options: [`شهاب‌سنگ`, `شهاب`, `شهاب‌واره`, `گودال برخوردی`],
+        correctIndex: 2,
+        explain: `در فضا «شهاب‌واره»، هنگام سوختن در جوّ «شهاب» و پس از برخورد به سطح زمین «شهاب‌سنگ» نامیده می‌شود.`
+      },
+      {
+        id: 3, stage: 1, type: `mcq`, lesson: `درس ۱: آزمایش سقوط آزاد`,
+        prompt: `اگر یک پَر و یک سکه را هم‌زمان از یک ارتفاع در خلأ (بدون هوا) رها کنیم، چه اتفاقی می‌افتد؟`,
+        options: [
+          `سکه خیلی زودتر به زمین می‌رسد`,
+          `هر دو هم‌زمان به زمین می‌رسند`,
+          `پَر در هوا معلق می‌ماند`,
+          `پَر زودتر به زمین می‌رسد`
+        ],
+        correctIndex: 1,
+        explain: `در خلأ مقاومت هوا وجود ندارد؛ بنابراین همه اجسام با شتاب گرانش یکسان و هم‌زمان به زمین می‌رسند.`
+      },
+      {
+        id: 4, stage: 1, type: `mcq`, lesson: `درس ۲: سرگذشت دفتر من`,
+        prompt: `برای تهیه کاغذ از تنه و شاخه‌های چوبی درختان، از کدام ماده موجود در چوب استفاده می‌کنند؟`,
+        options: [`کربنات کلسیم`, `سلولز`, `جوش شیرین`, `نمک خوراکی`],
+        correctIndex: 1,
+        explain: `در تنه و ساقه‌های محکم درختان ماده‌ای به نام «سلولز» وجود دارد که به خمیر و سپس به کاغذ تبدیل می‌شود.`
+      },
+      {
+        id: 5, stage: 1, type: `mcq`, lesson: `درس ۲: بازیافت کاغذ`,
+        prompt: `بازیافت هر یک تُن کاغذ، از قطع شدن حدود چند درخت جلوگیری می‌کند؟`,
+        options: [`۳ درخت`, `۷ درخت`, `۱۷ درخت`, `۵۰ درخت`],
+        correctIndex: 2,
+        explain: `هر یک تُن کاغذ بازیافتی می‌تواند از قطع شدن حدود ۱۷ درخت جلوگیری کند و به حفظ جنگل‌ها کمک نماید.`
+      },
+
+      // STAGE 2: True / False with Visual Animation (Q6 - Q10)
+      {
+        id: 6, stage: 2, type: `tf`, lesson: `درس ۱: آزمایش اقیانوس و خشکی`,
+        visual: `ocean_meteor`,
+        prompt: `وقتی شهاب‌سنگی به اقیانوس برخورد می‌کند، معمولاً به جای گودال برخوردی مشخص، امواج بسیار بزرگ و جابه‌جایی آب ایجاد می‌شود.`,
+        correctBool: true,
+        explain: `آب انرژی ضربه را در حجم زیادی پخش کرده و به شکل موج‌های شدید نشان می‌دهد (مانند آزمایش رها کردن تیله در آب).`
+      },
+      {
+        id: 7, stage: 2, type: `tf`, lesson: `درس ۱: مقاومت هوا`,
+        visual: `parachute`,
+        prompt: `باز شدن چتر نجات هنگام سقوط، سطح تماس با هوا را کاهش می‌دهد تا چترباز سریع‌تر به زمین برسد.`,
+        correctBool: false,
+        explain: `چتر نجات با افزایش سطح تماس با هوا، مقاومت هوا را بیشتر می‌کند و باعث کاهش سرعت سقوط می‌شود.`
+      },
+      {
+        id: 8, stage: 2, type: `tf`, lesson: `درس ۲: بازیافت کاغذ`,
+        visual: `recycle_fibers`,
+        prompt: `کاغذ را می‌توان به طور نامحدود و صدها بار بازیافت کرد بدون آنکه کیفیت الیاف آن کم شود.`,
+        correctBool: false,
+        explain: `الیاف کاغذ پس از هر بار بازیافت کوتاه‌تر و ضعیف‌تر می‌شوند؛ به همین دلیل معمولاً کاغذ را حداکثر ۵ تا ۷ بار می‌توان بازیافت کرد.`
+      },
+      {
+        id: 9, stage: 2, type: `tf`, lesson: `درس ۳: کارخانه کاغذسازی (فلزها)`,
+        visual: `aluminum_plane`,
+        prompt: `به دلیل سبکی، استحکام و مقاومت در برابر خوردگی، از فلز آلومینیم در ساخت بدنه هواپیما و فویل استفاده می‌شود.`,
+        correctBool: true,
+        explain: `آلومینیم فلزی سفید نقره‌ای، سبک، محکم و مقاوم در برابر خوردگی است که در ساخت هواپیما و ظروف کاربرد دارد.`
+      },
+      {
+        id: 10, stage: 2, type: `tf`, lesson: `درس ۳: اسیدها و کاغذ pH`,
+        visual: `ph_lemon`,
+        prompt: `کاغذ شناسگر pH در تماس با مواد اسیدی (مانند آب‌لیمو) به رنگ آبی تیره درمی‌آید.`,
+        correctBool: false,
+        explain: `در مواد اسیدی، کاغذ pH به رنگ قرمز درمی‌آید.`
+      },
+
+      // STAGE 3: Multi-Card Selection — Min 2 Correct Cards (Q11 - Q15)
+      {
+        id: 11, stage: 3, type: `cards`, lesson: `درس ۱: کاوشگری گودال‌ها`,
+        prompt: `کدام کارت‌ها عوامل مؤثر در اندازه و عمق گودال شهاب‌سنگ را درست بیان کرده‌اند؟ (حداقل ۲ کارت درست را انتخاب کن)`,
+        cards: [
+          { text: `شهاب‌سنگ آهنی معمولاً بیشتر از شهاب‌سنگ سنگی نفوذ می‌کند`, correct: true },
+          { text: `زمین نرم‌تر باعث ایجاد گودال عمیق‌تر می‌شود`, correct: true },
+          { text: `برخورد کج همیشه یک گودال کاملاً گرد می‌سازد`, correct: false },
+          { text: `قطر گودال همیشه دقیقاً هم‌اندازه خود شهاب‌سنگ است`, correct: false }
+        ],
+        explain: `شهاب‌سنگ آهنی کمتر متلاشی می‌شود و زمین نرم‌تر گودال عمیق‌تری می‌سازد. برخورد کج گودال کشیده می‌سازد و گودال از شهاب‌سنگ بزرگ‌تر است.`
+      },
+      {
+        id: 12, stage: 3, type: `cards`, lesson: `درس ۲: بازیافت درست`,
+        prompt: `کدام موارد جزو کاغذهایی هستند که نباید بازیافت شوند؟ (حداقل ۲ کارت درست را انتخاب کن)`,
+        cards: [
+          { text: `دستمال کاغذی و دستمال توالت مصرف‌شده`, correct: true },
+          { text: `جعبه پیتزا و کاغذ ساندویچ آغشته به غذا`, correct: true },
+          { text: `دفتر مشق قدیمی و برگه‌های باطله تمیز`, correct: false },
+          { text: `روزنامه و مجله خشک و تمیز`, correct: false }
+        ],
+        explain: `کاغذهای بهداشتی (برای جلوگیری از انتقال آلودگی) و کاغذهای آغشته به مواد غذایی قابل بازیافت نیستند.`
+      },
+      {
+        id: 13, stage: 3, type: `cards`, lesson: `درس ۲: نکات طلایی کاغذسازی`,
+        prompt: `کدام جمله‌ها درباره تولید و جنس کاغذ درست هستند؟ (حداقل ۲ کارت درست را انتخاب کن)`,
+        cards: [
+          { text: `درختان سوزنی‌برگ به دلیل الیاف بلندتر، کاغذ مقاوم‌تری می‌سازند`, correct: true },
+          { text: `در کاغذ سنگی از سنگ آهک و آب بسیار کم استفاده می‌شود`, correct: true },
+          { text: `پنبه و کتان الیاف بسیار ضعیفی برای کاغذسازی دارند`, correct: false },
+          { text: `آب اکسیژنه سمیت بیشتری نسبت به گاز کلر دارد`, correct: false }
+        ],
+        explain: `سوزنی‌برگ‌ها الیاف بلند و مقاوم دارند، کاغذ سنگی از کربنات کلسیم ساخته می‌شود، پنبه و کتان بهترین الیاف را دارند و آب اکسیژنه سمیت کمتری از کلر دارد.`
+      },
+      {
+        id: 14, stage: 3, type: `cards`, lesson: `درس ۳: فلز مس و آهن`,
+        prompt: `کدام کارت‌ها درباره فلزهای مس و آهن درست هستند؟ (حداقل ۲ کارت درست را انتخاب کن)`,
+        cards: [
+          { text: `مس سطحی براق به رنگ قرمز مایل به نارنجی دارد و در سیم برق به کار می‌رود`, correct: true },
+          { text: `آهن در هوای مرطوب زنگ می‌زند و نقطه ذوب بالایی دارد`, correct: true },
+          { text: `آهن به هیچ عنوان چکش‌خوار و شکل‌پذیر نیست`, correct: false },
+          { text: `مس رسانای بسیار ضعیفی برای جریان الکتریسیته است`, correct: false }
+        ],
+        explain: `مس رسانای بسیار خوب الکتریسیته و به رنگ قرمز مایل به نارنجی است؛ آهن سخت، چکش‌خوار و در هوای مرطوب زنگ‌زننده است.`
+      },
+      {
+        id: 15, stage: 3, type: `cards`, lesson: `درس ۳: اسیدها و بازها`,
+        prompt: `کدام کارت‌ها درباره اسیدها و بازها درست هستند؟ (حداقل ۲ کارت درست را انتخاب کن)`,
+        cards: [
+          { text: `اسیدهای خوراکی مزه ترش دارند و جوهر لیمو اسید صنعتی خوراکی است`, correct: true },
+          { text: `صابون و جوش شیرین از نمونه‌های مواد بازی (قلیایی) هستند`, correct: true },
+          { text: `اسیدهای صنعتی مثل جوهر نمک را می‌توان با چشیدن آزمایش کرد`, correct: false },
+          { text: `بازها همیشه اثر اسیدها را چند برابر شدیدتر می‌کنند`, correct: false }
+        ],
+        explain: `جوهر لیمو اسید صنعتی خوراکی است، صابون و جوش شیرین خاصیت بازی دارند، و هرگز نباید اسیدهای صنعتی را چشید یا لمس کرد.`
+      },
+
+      // STAGE 4: Diverse Interactive Questions (Q16 - Q20)
+      {
+        id: 16, stage: 4, type: `order`, lesson: `درس ۲: مراحل تولید خمیر کاغذ`,
+        prompt: `مراحل تولید خمیر کاغذ را با دکمه‌های بالا و پایین به ترتیب درست از شماره ۱ تا ۴ بچین:`,
+        items: [
+          { id: `chip`, text: `خرد کردن الوار و تبدیل به تراشه‌های چوب (چیپس)` },
+          { id: `pulp`, text: `نرم کردن تراشه‌ها و تبدیل به خمیر کاغذ` },
+          { id: `cut`, text: `قطع درختان و کندن پوست آن‌ها` },
+          { id: `cook`, text: `پختن تراشه‌های چوب با مواد شیمیایی` }
+        ],
+        correctOrder: [`cut`, `chip`, `cook`, `pulp`],
+        explain: `ترتیب درست: ۱) قطع درختان و کندن پوست، ۲) تبدیل به تراشه چوب، ۳) پختن با مواد شیمیایی، ۴) نرم کردن و تبدیل به خمیر.`
+      },
+      {
+        id: 17, stage: 4, type: `match`, lesson: `درس ۲: افزودنی‌های کاغذسازی`,
+        prompt: `ابتدا روی یک ماده در ستون راست کلیک کن و سپس کاربرد درست آن را در ستون چپ انتخاب کن:`,
+        pairs: [
+          { key: `bleach`, left: `آب اکسیژنه و کلر`, right: `سفید کردن خمیر کاغذ` },
+          { key: `starch`, left: `نشاسته`, right: `افزایش استحکام کاغذ` },
+          { key: `chalk`, left: `گچ`, right: `بهبود صافی و سطح کاغذ` },
+          { key: `pigment`, left: `رنگدانه`, right: `تهیه کاغذهای رنگی` }
+        ],
+        explain: `آب اکسیژنه خمیر را سفید می‌کند، نشاسته استحکام را بالا می‌برد، گچ سطح کاغذ را صاف می‌کند و رنگدانه کاغذ را رنگی می‌سازد.`
+      },
+      {
+        id: 18, stage: 4, type: `experiment`, lesson: `درس ۱: آزمایش ارتفاع رها کردن گلوله`,
+        prompt: `در آزمایش رها کردن گلوله فلزی در خاک: در ارتفاع ۰.۵ متر قطر گودال ۲۷ میلی‌متر و در ارتفاع ۱ متر قطر ۵۲ میلی‌متر شد. از ارتفاع ۱.۵ متر قطر گودال حدود چند میلی‌متر می‌شود؟`,
+        options: [`حدود ۱۵ میلی‌متر`, `حدود ۵۰ میلی‌متر`, `حدود ۸۲ میلی‌متر`, `هیچ تغییری نمی‌کند`],
+        correctIndex: 2,
+        explain: `هرچه ارتفاع رها شدن گلوله بیشتر شود، ضربه قوی‌تر و دهانه گودال بزرگ‌تر می‌شود؛ در ارتفاع ۱.۵ متر قطر گودال حدود ۸۲ میلی‌متر است.`
+      },
+      {
+        id: 19, stage: 4, type: `sort`, lesson: `درس ۲: تفکیک زباله‌های کاغذی`,
+        prompt: `هر مورد را مشخص کن که در سطل «قابل بازیافت» قرار می‌گیرد یا «غیرقابل بازیافت»:`,
+        items: [
+          { id: `box`, text: `جعبه مقوایی تمیز کتاب`, bin: `recyclable` },
+          { id: `tissue`, text: `دستمال کاغذی استفاده‌شده`, bin: `nonrecyclable` },
+          { id: `notebook`, text: `برگه‌های قدیمی دفتر مشق`, bin: `recyclable` },
+          { id: `pizza`, text: `کاغذ زیر پیتزای چرب و آلوده`, bin: `nonrecyclable` }
+        ],
+        explain: `مقوا و برگه‌های تمیز بازیافت می‌شوند، ولی دستمال کاغذی بهداشتی و کاغذ آغشته به غذا را نباید بازیافت کرد.`
+      },
+      {
+        id: 20, stage: 4, type: `order`, lesson: `درس ۳: آزمایش چگالی فلزها در آب`,
+        prompt: `اگر سه فلز سرب، آلومینیم و مس هم‌حجم را در آب بیندازیم، هر سه ته‌نشین می‌شوند. آن‌ها را از بیشترین چگالی (بالا) به کمترین چگالی (پایین) مرتب کن:`,
+        items: [
+          { id: `al`, text: `آلومینیم (سبک‌تر)` },
+          { id: `pb`, text: `سرب (بسیار سنگین)` },
+          { id: `cu`, text: `مس (متوسط رو به سنگین)` }
+        ],
+        correctOrder: [`pb`, `cu`, `al`],
+        explain: `هر سه فلز چگالی بیشتری از آب دارند؛ ترتیب آن‌ها از بیشترین به کمترین چگالی عبارت است از: سرب > مس > آلومینیم.`
+      },
+
+      // STAGE 5: Drag and Drop Fill-in-the-Blank with 3 Square Tiles (Q21 - Q30)
+      {
+        id: 21, stage: 5, type: `dnd`, lesson: `درس ۱: آزمایش تیله در آب و خاک`,
+        before: `تیله در خاک و گچ گودال می‌سازد زیرا ذرات جامد ثابت‌اند، اما در آب`,
+        after: `ایجاد می‌کند.`,
+        tiles: [`موج`, `گودال دائمی`, `آتش`],
+        correctTile: `موج`,
+        explain: `ذرات مایع روان هستند و انرژی ضربه را در همه جهت‌ها پخش کرده و موج می‌سازند.`
+      },
+      {
+        id: 22, stage: 5, type: `dnd`, lesson: `درس ۱: مقاومت هوا`,
+        before: `اگر یک ورق کاغذ و یک سیب را هم‌زمان رها کنیم،`,
+        after: `دیرتر به زمین می‌رسد چون سطح پهن‌تری دارد.`,
+        tiles: [`ورق کاغذ`, `سیب`, `تیله فلزی`],
+        correctTile: `ورق کاغذ`,
+        explain: `کاغذ سبک و پهن است، پس مقاومت هوا جلوی آن را می‌گیرد و آهسته‌تر سقوط می‌کند.`
+      },
+      {
+        id: 23, stage: 5, type: `dnd`, lesson: `درس ۲: تغییر فیزیکی و شیمیایی`,
+        before: `در تغییر`,
+        after: `فقط شکل یا حالت ماده تغییر می‌کند و ماده جدیدی ساخته نمی‌شود.`,
+        tiles: [`فیزیکی`, `شیمیایی`, `جوشش`],
+        correctTile: `فیزیکی`,
+        explain: `در تغییر فیزیکی فقط شکل یا حالت ظاهری تغییر می‌کند، اما در تغییر شیمیایی ماده‌ای جدید با خواص جدید تولید می‌شود.`
+      },
+      {
+        id: 24, stage: 5, type: `dnd`, lesson: `درس ۲: کاغذ سنگی`,
+        before: `در ساخت کاغذ سنگی ماده اصلی`,
+        after: `(سنگ آهک) است و آب بسیار کمی مصرف می‌شود.`,
+        tiles: [`کربنات کلسیم`, `سلولز`, `آلومینیم`],
+        correctTile: `کربنات کلسیم`,
+        explain: `کاغذ سنگی به جای خمیر چوب، از سنگ آهک (کربنات کلسیم) تهیه می‌شود.`
+      },
+      {
+        id: 25, stage: 5, type: `dnd`, lesson: `درس ۲: صنعت کاغذ ایران`,
+        before: `در ایران کارخانه‌های اصلی کاغذسازی در استان‌های خوزستان، گیلان و`,
+        after: `قرار دارند.`,
+        tiles: [`مازندران`, `یزد`, `بوشهر`],
+        correctTile: `مازندران`,
+        explain: `استان‌های خوزستان، گیلان و مازندران دارای کارخانه‌های اصلی کاغذسازی در ایران هستند.`
+      },
+      {
+        id: 26, stage: 5, type: `dnd`, lesson: `درس ۳: ویژگی فلز سرب`,
+        before: `فلز`,
+        after: `نرم و سنگین است، سمّی است و برای محافظت در برابر پرتو ایکس کاربرد دارد.`,
+        tiles: [`سرب`, `طلا`, `مس`],
+        correctTile: `سرب`,
+        explain: `سرب فلزی خاکستری، نرم، سنگین و سمّی است که در ساخت باتری سربی و سپر پرتو ایکس به کار می‌رود.`
+      },
+      {
+        id: 27, stage: 5, type: `dnd`, lesson: `درس ۳: اسیدهای صنعتی`,
+        before: `در خانه از`,
+        after: `برای پاک کردن بعضی لکه‌ها و رسوبات در حمام و دستشویی استفاده می‌کنند.`,
+        tiles: [`جوهر نمک`, `جوش شیرین`, `آب‌لیمو`],
+        correctTile: `جوهر نمک`,
+        explain: `جوهر نمک یک اسید صنعتی خورنده است و هنگام استفاده از آن باید نکات ایمنی را رعایت کرد.`
+      },
+      {
+        id: 28, stage: 5, type: `dnd`, lesson: `درس ۳: خنثی‌سازی اسیدها`,
+        before: ``,
+        after: `موادی هستند که با اسیدها واکنش می‌دهند و اثر اسیدی آن‌ها را کاهش می‌دهند.`,
+        tiles: [`بازها`, `فلزها`, `شهاب‌سنگ‌ها`],
+        correctTile: `بازها`,
+        explain: `بازها (مواد قلیایی مثل صابون و جوش شیرین) اثر اسیدها را کاهش می‌دهند.`
+      },
+      {
+        id: 29, stage: 5, type: `dnd`, lesson: `درس ۳: مقیاس pH`,
+        before: `اگر عدد pH یک ماده برابر با`,
+        after: `باشد، آن ماده خنثی است (نه اسیدی و نه بازی).`,
+        tiles: [`۷`, `۲`, `۱۲`],
+        correctTile: `۷`,
+        explain: `pH کمتر از ۷ اسیدی، برابر با ۷ خنثی، و بیشتر از ۷ نشان‌دهنده ماده بازی است.`
+      },
+      {
+        id: 30, stage: 5, type: `dnd`, lesson: `درس ۳: ویژگی فلز طلا`,
+        before: `فلز`,
+        after: `سطحی براق با جلای زرد دارد و بسیار چکش‌خوار و شکل‌پذیر است.`,
+        tiles: [`طلا`, `آهن`, `سرب`],
+        correctTile: `طلا`,
+        explain: `طلا سطح براق با جلای زرد دارد و رسانای بسیار خوب گرما و الکتریسیته است.`
+      }
+    ];
+
+    const REWARDS = [
+      { id: `boots`, title: `کفش فوتبال`, rangeLabel: `۱ تا ۵ سکه`, minCoins: 1, maxCoins: 5 },
+      { id: `bike`, title: `دوچرخه`, rangeLabel: `۶ تا ۱۰ سکه`, minCoins: 6, maxCoins: 10 },
+      { id: `ball`, title: `توپ فوتبال`, rangeLabel: `۱۱ تا ۱۵ سکه`, minCoins: 11, maxCoins: 15 },
+      { id: `national`, title: `عضویت در تیم ملی فوتبال`, rangeLabel: `۱۵ تا ۳۰ سکه`, minCoins: 15, maxCoins: 30 }
+    ];
+
+    /* ================================================================
+       APPLICATION STATE
+    ================================================================ */
+    const appState = {
+      attemptsCount: 1,
+      studentName: ``,
+      studentClass: ``,
+      quizStarted: false,
+      quizFinished: false,
+      currentIndex: 0,
+      coins: 0,
+      answers: {},       // qId -> { submitted: true, isCorrect: boolean, userVal: any }
+      drafts: {},        // qId -> temporary UI selection before checking
+      selectedPrize: null,
+      simHeight: 1.0
+    };
+
+    /* ================================================================
+       PERSISTENCE VIA GEMINI NOTEBOOK SHIM API
+    ================================================================ */
+    async function persistState() {
+      const payload = {
+        attemptsCount: appState.attemptsCount,
+        studentName: appState.studentName,
+        studentClass: appState.studentClass,
+        quizStarted: appState.quizStarted,
+        quizFinished: appState.quizFinished,
+        currentIndex: appState.currentIndex,
+        coins: appState.coins,
+        answers: appState.answers,
+        selectedPrize: appState.selectedPrize
+      };
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {
+          /* ignore transient host save failure */
+        }
+      }
+    }
+
+    async function initApp() {
+      // Check if opened with shared teacher link hash
+      if (window.location.hash && window.location.hash.indexOf(`#karnameh=`) === 0) {
+        renderSharedTeacherView(window.location.hash.slice(`#karnameh=`.length));
+      }
+
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === 'object') {
+        // Every re-entry automatically increments attempt counter (locked from student)
+        appState.attemptsCount = (Number(saved.attemptsCount) || 0) + 1;
+        appState.studentName = saved.studentName || ``;
+        appState.studentClass = saved.studentClass || ``;
+      } else {
+        appState.attemptsCount = 1;
+      }
+
+      // Immediately save incremented attempt count
+      await persistState();
+
+      const nameEl = document.getElementById(`input-fullname`);
+      const classEl = document.getElementById(`input-class`);
+      if (nameEl && appState.studentName) nameEl.value = appState.studentName;
+      if (classEl && appState.studentClass) classEl.value = appState.studentClass;
+
+      updateHud();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function updateHud() {
+      const attemptLabel = attemptOrdinalFa(appState.attemptsCount);
+      const hudAttempt = document.getElementById(`hud-attempt-text`);
+      const loginAttempt = document.getElementById(`login-attempt-badge`);
+      const hudCoins = document.getElementById(`hud-coins-text`);
+      const hudStudentPill = document.getElementById(`hud-student-pill`);
+      const hudStudentText = document.getElementById(`hud-student-text`);
+
+      if (hudAttempt) hudAttempt.textContent = attemptLabel;
+      if (loginAttempt) loginAttempt.textContent = attemptLabel;
+      if (hudCoins) hudCoins.textContent = toFa(appState.coins) + ` سکه`;
+
+      if (hudStudentPill && hudStudentText) {
+        if (appState.studentName) {
+          hudStudentPill.classList.remove(`hidden`);
+          hudStudentText.textContent = appState.studentName + (appState.studentClass ? ` (${appState.studentClass})` : ``);
+        } else {
+          hudStudentPill.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function awardCoin() {
+      appState.coins += 1;
+      updateHud();
+      const pill = document.getElementById(`hud-coins-pill`);
+      if (pill) {
+        pill.classList.remove(`bump`);
+        void pill.offsetWidth;
+        pill.classList.add(`bump`);
+        setTimeout(function () { pill.classList.remove(`bump`); }, 350);
+      }
+    }
+
+    /* ================================================================
+       SHARED REPORT HASH VIEWER (TEACHER VIEW)
+    ================================================================ */
+    function renderSharedTeacherView(encoded) {
+      try {
+        const json = decodeURIComponent(escape(atob(encoded)));
+        const data = JSON.parse(json);
+        const view = document.getElementById(`screen-shared-view`);
+        const content = document.getElementById(`shared-view-content`);
+        const login = document.getElementById(`screen-login`);
+        if (!view || !content || !login) return;
+
+        content.innerHTML = `
+          <div class="inline-msg info" style="margin-bottom: var(--space-md);">
+            <span>دانش‌آموز: <strong>${escapeHtml(data.n)}</strong> — کلاس: <strong>${escapeHtml(data.c)}</strong> — وضعیت ثبت: <strong>${escapeHtml(attemptOrdinalFa(data.a))}</strong></span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card stat-green"><div class="stat-label">پاسخ‌های درست</div><div class="stat-value">${toFa(data.ok)} از ۳۰</div></div>
+            <div class="stat-card stat-red"><div class="stat-label">پاسخ‌های نادرست</div><div class="stat-value">${toFa(data.no)}</div></div>
+            <div class="stat-card"><div class="stat-label">نمره نهایی</div><div class="stat-value">${toFa(data.s)} از ۲۰</div></div>
+            <div class="stat-card stat-gold"><div class="stat-label">سکه‌ها</div><div class="stat-value">${toFa(data.co)}</div></div>
+          </div>
+          <p class="lead-text">جایزه انتخاب‌شده: <strong>${escapeHtml(data.p || `انتخاب نشده`)}</strong></p>
+        `;
+        view.classList.remove(`hidden`);
+        login.classList.add(`hidden`);
+      } catch (e) {
+        /* ignore invalid hash */
+      }
+    }
+
+    function closeSharedView() {
+      const view = document.getElementById(`screen-shared-view`);
+      const login = document.getElementById(`screen-login`);
+      if (view) view.classList.add(`hidden`);
+      if (login) login.classList.remove(`hidden`);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, ``, window.location.pathname + window.location.search);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* ================================================================
+       LOGIN HANDLER
+    ================================================================ */
+    function handleStartQuiz(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById(`input-fullname`);
+      const classInput = document.getElementById(`input-class`);
+      const errBox = document.getElementById(`login-error`);
+
+      const nameVal = nameInput ? nameInput.value.trim() : ``;
+      const classVal = classInput ? classInput.value.trim() : ``;
+
+      if (!nameVal || !classVal) {
+        if (errBox) {
+          errBox.textContent = `لطفاً هم نام و نام خانوادگی و هم نام کلاس خودت را وارد کن تا وارد آزمون شوی.`;
+          errBox.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      if (errBox) errBox.classList.add(`hidden`);
+      appState.studentName = nameVal;
+      appState.studentClass = classVal;
+      appState.quizStarted = true;
+      appState.quizFinished = false;
+      appState.currentIndex = 0;
+      appState.coins = 0;
+      appState.answers = {};
+      appState.drafts = {};
+      appState.selectedPrize = null;
+
+      updateHud();
+      persistState();
+
+      const loginScreen = document.getElementById(`screen-login`);
+      const quizScreen = document.getElementById(`screen-quiz`);
+      if (loginScreen) loginScreen.classList.add(`hidden`);
+      if (quizScreen) quizScreen.classList.remove(`hidden`);
+
+      renderQuestion();
+    }
+
+    /* ================================================================
+       QUIZ RENDERING & STAGE MECHANICS
+    ================================================================ */
+    function getStageLabel(stage) {
+      if (stage === 1) return `مرحله ۱ — چهارگزینه‌ای`;
+      if (stage === 2) return `مرحله ۲ — درست و نادرست`;
+      if (stage === 3) return `مرحله ۳ — انتخاب کارت‌های درست`;
+      if (stage === 4) return `مرحله ۴ — آزمایش و کاوشگری`;
+      return `مرحله ۵ — جاخالی (کشیدن و رها کردن)`;
+    }
+
+    function renderQuestion() {
+      if (appState.quizFinished) return; // Never return to questions once finished
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      // Update stage pills & progress
+      const stagePills = document.querySelectorAll(`#stage-tabs .stage-pill`);
+      stagePills.forEach(function (el) {
+        const s = Number(el.dataset.stage);
+        el.classList.remove(`active`, `done`);
+        if (s === q.stage) el.classList.add(`active`);
+        else if (s < q.stage) el.classList.add(`done`);
+      });
+
+      const pct = Math.round(((appState.currentIndex + 1) / QUESTIONS.length) * 100);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const progText = document.getElementById(`quiz-progress-text`);
+      if (fillEl) fillEl.style.width = pct + `%`;
+      if (progText) progText.textContent = `سؤال ` + toFa(appState.currentIndex + 1) + ` از ` + toFa(QUESTIONS.length);
+
+      const stageTag = document.getElementById(`q-stage-tag`);
+      const lessonTag = document.getElementById(`q-lesson-tag`);
+      const promptEl = document.getElementById(`q-prompt`);
+      if (stageTag) stageTag.textContent = getStageLabel(q.stage);
+      if (lessonTag) lessonTag.textContent = q.lesson;
+      if (promptEl) promptEl.textContent = toFa(q.id) + `. ` + q.prompt;
+
+      const area = document.getElementById(`q-interactive-area`);
+      const ans = appState.answers[q.id];
+
+      if (area) {
+        if (q.type === `mcq`) renderMcq(area, q, ans);
+        else if (q.type === `tf`) renderTf(area, q, ans);
+        else if (q.type === `cards`) renderCards(area, q, ans);
+        else if (q.type === `order`) renderOrder(area, q, ans);
+        else if (q.type === `match`) renderMatch(area, q, ans);
+        else if (q.type === `experiment`) renderExperiment(area, q, ans);
+        else if (q.type === `sort`) renderSort(area, q, ans);
+        else if (q.type === `dnd`) renderDnd(area, q, ans);
+      }
+
+      // Feedback box
+      const fbBox = document.getElementById(`q-feedback-box`);
+      const fbTitle = document.getElementById(`q-feedback-title`);
+      const fbExplain = document.getElementById(`q-feedback-explain`);
+      if (fbBox && fbTitle && fbExplain) {
+        if (ans && ans.submitted) {
+          fbBox.classList.remove(`hidden`, `correct`, `wrong`);
+          fbBox.classList.add(ans.isCorrect ? `correct` : `wrong`);
+          fbTitle.innerHTML = ans.isCorrect
+            ? `<i data-lucide="award" aria-hidden="true"></i><span>آفرین پسر گلم! (+۱ سکه طلایی)</span>`
+            : `<i data-lucide="sparkles" aria-hidden="true"></i><span>بیشتر تلاش کن پسرم!</span>`;
+          fbExplain.textContent = q.explain;
+        } else {
+          fbBox.classList.add(`hidden`);
+        }
+      }
+
+      // Prev / Next buttons
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const nextLabel = document.getElementById(`btn-next-label`);
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextLabel) {
+        nextLabel.textContent = appState.currentIndex === QUESTIONS.length - 1
+          ? `پایان آزمون و مشاهده کارنامه`
+          : `سؤال بعدی`;
+      }
+      if (nextBtn) {
+        nextBtn.classList.remove(`btn-primary`, `btn-success`);
+        nextBtn.classList.add(appState.currentIndex === QUESTIONS.length - 1 ? `btn-success` : `btn-primary`);
+      }
+
+      refreshIcons();
+    }
+
+    function submitQuestionResult(q, isCorrect, userVal) {
+      if (appState.answers[q.id] && appState.answers[q.id].submitted) return;
+      appState.answers[q.id] = { submitted: true, isCorrect: isCorrect, userVal: userVal };
+      if (isCorrect) awardCoin();
+      persistState();
+      renderQuestion();
+    }
+
+    /* --- Stage 1: MCQ --- */
+    function renderMcq(container, q, ans) {
+      const letters = [`الف`, `ب`, `ج`, `د`];
+      let html = `<div class="options-list">`;
+      q.options.forEach(function (opt, idx) {
+        let cls = `option-btn`;
+        if (ans && ans.submitted) {
+          if (idx === q.correctIndex) cls += ` correct`;
+          else if (idx === ans.userVal && !ans.isCorrect) cls += ` wrong`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        html += `<button type="button" class="${cls}" ${dis} onclick="selectMcqOption(${q.id}, ${idx})">
+          <span class="option-badge">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function selectMcqOption(qId, idx) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      submitQuestionResult(q, idx === q.correctIndex, idx);
+    }
+
+    /* --- Stage 2: True / False with Visual --- */
+    function renderTf(container, q, ans) {
+      let trueCls = `tf-btn`;
+      let falseCls = `tf-btn`;
+      if (ans && ans.submitted) {
+        if (q.correctBool === true) trueCls += ` correct`;
+        if (q.correctBool === false) falseCls += ` correct`;
+        if (!ans.isCorrect && ans.userVal === true) trueCls += ` wrong`;
+        if (!ans.isCorrect && ans.userVal === false) falseCls += ` wrong`;
+      }
+      const dis = ans && ans.submitted ? `disabled` : ``;
+      container.innerHTML = `
+        <div class="visual-stage-box">${getVisualSvg(q.visual)}</div>
+        <div class="tf-grid">
+          <button type="button" class="${trueCls}" ${dis} onclick="selectTfOption(${q.id}, true)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>درست است</span>
+          </button>
+          <button type="button" class="${falseCls}" ${dis} onclick="selectTfOption(${q.id}, false)">
+            <i data-lucide="x-circle" aria-hidden="true"></i>
+            <span>نادرست است</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function selectTfOption(qId, val) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      submitQuestionResult(q, val === q.correctBool, val);
+    }
+
+    /* --- Stage 3: Multi-Card Selection (Min 2 Correct Cards) --- */
+    function renderCards(container, q, ans) {
+      const draft = appState.drafts[q.id] || [];
+      let html = `<div class="cards-hint"><i data-lucide="layers" aria-hidden="true"></i><span>حداقل ۲ کارت درست را انتخاب کن و دکمه بررسی را بزن (کارت نادرست انتخاب نکن!)</span></div>`;
+      html += `<div class="multi-cards-grid">`;
+      q.cards.forEach(function (c, idx) {
+        const isSel = (ans && ans.submitted ? ans.userVal : draft).indexOf(idx) !== -1;
+        let cls = `select-card`;
+        if (ans && ans.submitted) {
+          if (c.correct) cls += ` correct`;
+          else if (isSel && !c.correct) cls += ` wrong`;
+        } else if (isSel) {
+          cls += ` selected`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        html += `<button type="button" class="${cls}" ${dis} onclick="toggleCardPick(${q.id}, ${idx})">
+          <span class="card-check-dot">${isSel || (ans && ans.submitted && c.correct) ? `✓` : ``}</span>
+          <span>${c.text}</span>
+        </button>`;
+      });
+      html += `</div>`;
+      if (!ans || !ans.submitted) {
+        html += `<button type="button" class="btn btn-primary" onclick="checkCardsAnswer(${q.id})">بررسی کارت‌های انتخابی</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function toggleCardPick(qId, idx) {
+      if (appState.answers[qId] && appState.answers[qId].submitted) return;
+      const cur = appState.drafts[qId] ? appState.drafts[qId].slice() : [];
+      const pos = cur.indexOf(idx);
+      if (pos === -1) cur.push(idx);
+      else cur.splice(pos, 1);
+      appState.drafts[qId] = cur;
+      renderQuestion();
+    }
+
+    function checkCardsAnswer(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const picks = appState.drafts[qId] || [];
+      if (picks.length < 2) {
+        const area = document.getElementById(`q-interactive-area`);
+        if (area && !document.getElementById(`cards-warn`)) {
+          const warn = document.createElement(`div`);
+          warn.id = `cards-warn`;
+          warn.className = `inline-msg error`;
+          warn.style.marginTop = `var(--space-sm)`;
+          warn.textContent = `لطفاً حداقل ۲ کارت را انتخاب کن و سپس بررسی را بزن.`;
+          area.appendChild(warn);
+        }
+        return;
+      }
+      let correctPickedCount = 0;
+      let wrongPickedCount = 0;
+      picks.forEach(function (idx) {
+        if (q.cards[idx] && q.cards[idx].correct) correctPickedCount++;
+        else wrongPickedCount++;
+      });
+      const isSuccess = correctPickedCount >= 2 && wrongPickedCount === 0;
+      submitQuestionResult(q, isSuccess, picks);
+    }
+
+    /* --- Stage 4A: Ordering (Q16, Q20) --- */
+    function renderOrder(container, q, ans) {
+      if (!appState.drafts[q.id]) {
+        appState.drafts[q.id] = q.items.map(function (it) { return it.id; });
+      }
+      const orderIds = ans && ans.submitted ? ans.userVal : appState.drafts[q.id];
+      let html = `<div class="order-list">`;
+      orderIds.forEach(function (id, idx) {
+        const item = q.items.find(function (it) { return it.id === id; });
+        let cls = `order-item`;
+        if (ans && ans.submitted) {
+          cls += q.correctOrder[idx] === id ? ` correct` : ` wrong`;
+        }
+        html += `<div class="${cls}">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="order-num">${toFa(idx + 1)}</span>
+            <span>${item ? item.text : ``}</span>
+          </div>`;
+        if (!ans || !ans.submitted) {
+          html += `<div class="order-arrows">
+            <button type="button" class="mini-icon-btn" title="انتقال به بالا" ${idx === 0 ? `disabled` : ``} onclick="moveOrderItem(${q.id}, ${idx}, -1)">▲</button>
+            <button type="button" class="mini-icon-btn" title="انتقال به پایین" ${idx === orderIds.length - 1 ? `disabled` : ``} onclick="moveOrderItem(${q.id}, ${idx}, 1)">▼</button>
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      html += `</div>`;
+      if (!ans || !ans.submitted) {
+        html += `<button type="button" class="btn btn-primary" onclick="checkOrderAnswer(${q.id})">ثبت ترتیب</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function moveOrderItem(qId, idx, dir) {
+      const list = appState.drafts[qId];
+      if (!list) return;
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[idx];
+      list[idx] = list[target];
+      list[target] = temp;
+      renderQuestion();
+    }
+
+    function checkOrderAnswer(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const cur = appState.drafts[qId] || [];
+      const isOk = cur.every(function (id, idx) { return id === q.correctOrder[idx]; });
+      submitQuestionResult(q, isOk, cur.slice());
+    }
+
+    /* --- Stage 4B: Matching Pairs (Q17) --- */
+    function renderMatch(container, q, ans) {
+      if (!appState.drafts[q.id]) {
+        appState.drafts[q.id] = { selectedLeft: null, paired: {} }; // leftKey -> rightText
+      }
+      const draft = appState.drafts[q.id];
+      const pairedMap = ans && ans.submitted ? ans.userVal : draft.paired;
+      const shuffledRight = [q.pairs[2].right, q.pairs[0].right, q.pairs[3].right, q.pairs[1].right];
+
+      let html = `<div class="match-grid"><div class="match-col">`;
+      q.pairs.forEach(function (p, i) {
+        let cls = `match-btn`;
+        const mapped = pairedMap[p.key];
+        if (ans && ans.submitted) {
+          cls += mapped === p.right ? ` correct` : ` wrong`;
+        } else if (draft.selectedLeft === p.key) {
+          cls += ` active`;
+        } else if (mapped) {
+          cls += ` paired`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        html += `<button type="button" class="${cls}" ${dis} onclick="pickMatchLeft(${q.id}, '${p.key}')">
+          <span>${toFa(i + 1)}. ${p.left}</span>
+          <span class="q-lesson-tag">${mapped ? `وصل شد` : `انتخاب`}</span>
+        </button>`;
+      });
+      html += `</div><div class="match-col">`;
+      shuffledRight.forEach(function (rText) {
+        let matchedLeftKey = null;
+        Object.keys(pairedMap).forEach(function (k) {
+          if (pairedMap[k] === rText) matchedLeftKey = k;
+        });
+        let cls = `match-btn`;
+        if (ans && ans.submitted) {
+          const orig = q.pairs.find(function (p) { return p.key === matchedLeftKey; });
+          cls += (orig && orig.right === rText) ? ` correct` : ` wrong`;
+        } else if (matchedLeftKey) {
+          cls += ` paired`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        const leftIdx = matchedLeftKey ? q.pairs.findIndex(function (p) { return p.key === matchedLeftKey; }) + 1 : 0;
+        html += `<button type="button" class="${cls}" ${dis} onclick="pickMatchRight(${q.id}, '${rText}')">
+          <span>${rText}</span>
+          <span class="q-lesson-tag">${leftIdx ? `مورد ` + toFa(leftIdx) : `—`}</span>
+        </button>`;
+      });
+      html += `</div></div>`;
+
+      if (!ans || !ans.submitted) {
+        html += `<button type="button" class="btn btn-primary" onclick="checkMatchAnswer(${q.id})">بررسی اتصال‌ها</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function pickMatchLeft(qId, key) {
+      const draft = appState.drafts[qId];
+      if (!draft) return;
+      draft.selectedLeft = key;
+      renderQuestion();
+    }
+
+    function pickMatchRight(qId, rText) {
+      const draft = appState.drafts[qId];
+      if (!draft || !draft.selectedLeft) return;
+      // Clear any previous pairing pointing to this right text
+      Object.keys(draft.paired).forEach(function (k) {
+        if (draft.paired[k] === rText) delete draft.paired[k];
+      });
+      draft.paired[draft.selectedLeft] = rText;
+      draft.selectedLeft = null;
+      renderQuestion();
+    }
+
+    function checkMatchAnswer(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const paired = appState.drafts[qId].paired;
+      if (Object.keys(paired).length < q.pairs.length) {
+        const area = document.getElementById(`q-interactive-area`);
+        if (area && !document.getElementById(`match-warn`)) {
+          const warn = document.createElement(`div`);
+          warn.id = `match-warn`;
+          warn.className = `inline-msg error`;
+          warn.style.marginTop = `var(--space-sm)`;
+          warn.textContent = `لطفاً هر ۴ مورد را به کاربردشان وصل کن.`;
+          area.appendChild(warn);
+        }
+        return;
+      }
+      const isOk = q.pairs.every(function (p) { return paired[p.key] === p.right; });
+      submitQuestionResult(q, isOk, Object.assign({}, paired));
+    }
+
+    /* --- Stage 4C: Interactive Experiment Predictor (Q18) --- */
+    function renderExperiment(container, q, ans) {
+      const h = appState.simHeight;
+      const craterW = h === 0.5 ? 28 : (h === 1.0 ? 52 : 82);
+      const craterLabel = h === 0.5 ? `۲۷ میلی‌متر` : (h === 1.0 ? `۵۲ میلی‌متر` : `؟ میلی‌متر (پیش‌بینی کن)`);
+      const ballY = h === 0.5 ? 88 : (h === 1.0 ? 52 : 18);
+
+      let html = `
+        <div class="visual-stage-box" style="flex-direction:column; gap: var(--space-sm);">
+          <svg viewBox="0 0 360 175" width="320" height="160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="360" height="175" rx="14" fill="var(--surface-container-low)" />
+            <!-- Ruler -->
+            <line x1="55" y1="15" x2="55" y2="140" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+            <text x="65" y="25" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">۱.۵m</text>
+            <text x="65" y="60" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">۱.۰m</text>
+            <text x="65" y="95" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">۰.۵m</text>
+            <!-- Sand Tray -->
+            <rect x="115" y="128" width="180" height="34" rx="10" fill="var(--crater-tan)" stroke="var(--crater-brown)" stroke-width="3" />
+            <ellipse cx="205" cy="130" rx="${craterW / 2}" ry="8" fill="var(--crater-brown)" />
+            <!-- Metal Ball -->
+            <circle cx="205" cy="${ballY}" r="12" fill="var(--metal-lead)" />
+            <line x1="205" y1="${ballY + 14}" x2="205" y2="118" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="205" y="156" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">قطر گودال: ${craterLabel}</text>
+          </svg>
+          <div class="sim-controls">
+            <button type="button" class="bin-btn ${h === 0.5 ? `selected` : ``}" onclick="setExpHeight(0.5)">ارتفاع ۰.۵ متر</button>
+            <button type="button" class="bin-btn ${h === 1.0 ? `selected` : ``}" onclick="setExpHeight(1.0)">ارتفاع ۱ متر</button>
+            <button type="button" class="bin-btn ${h === 1.5 ? `selected` : ``}" onclick="setExpHeight(1.5)">ارتفاع ۱.۵ متر</button>
+          </div>
+        </div>
+        <div class="options-list">`;
+
+      q.options.forEach(function (opt, idx) {
+        let cls = `option-btn`;
+        if (ans && ans.submitted) {
+          if (idx === q.correctIndex) cls += ` correct`;
+          else if (idx === ans.userVal && !ans.isCorrect) cls += ` wrong`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        html += `<button type="button" class="${cls}" ${dis} onclick="selectMcqOption(${q.id}, ${idx})">
+          <span class="option-badge">${toFa(idx + 1)}</span>
+          <span>${opt}</span>
+        </button>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function setExpHeight(val) {
+      appState.simHeight = val;
+      renderQuestion();
+    }
+
+    /* --- Stage 4D: Sorting into Bins (Q19) --- */
+    function renderSort(container, q, ans) {
+      if (!appState.drafts[q.id]) appState.drafts[q.id] = {};
+      const map = ans && ans.submitted ? ans.userVal : appState.drafts[q.id];
+      let html = `<div class="sort-rows">`;
+      q.items.forEach(function (it) {
+        const picked = map[it.id];
+        let rCls = `bin-btn`;
+        let nCls = `bin-btn`;
+        if (ans && ans.submitted) {
+          if (it.bin === `recyclable`) rCls += ` correct`;
+          if (it.bin === `nonrecyclable`) nCls += ` correct`;
+          if (picked === `recyclable` && it.bin !== `recyclable`) rCls += ` wrong`;
+          if (picked === `nonrecyclable` && it.bin !== `nonrecyclable`) nCls += ` wrong`;
+        } else {
+          if (picked === `recyclable`) rCls += ` selected`;
+          if (picked === `nonrecyclable`) nCls += ` selected`;
+        }
+        const dis = ans && ans.submitted ? `disabled` : ``;
+        html += `<div class="sort-row">
+          <span>${it.text}</span>
+          <div class="sort-toggle-group">
+            <button type="button" class="${rCls}" ${dis} onclick="pickSortBin(${q.id}, '${it.id}', 'recyclable')">قابل بازیافت</button>
+            <button type="button" class="${nCls}" ${dis} onclick="pickSortBin(${q.id}, '${it.id}', 'nonrecyclable')">غیرقابل بازیافت</button>
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+      if (!ans || !ans.submitted) {
+        html += `<button type="button" class="btn btn-primary" onclick="checkSortAnswer(${q.id})">بررسی تفکیک</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function pickSortBin(qId, itemId, binVal) {
+      if (!appState.drafts[qId]) appState.drafts[qId] = {};
+      appState.drafts[qId][itemId] = binVal;
+      renderQuestion();
+    }
+
+    function checkSortAnswer(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const map = appState.drafts[qId] || {};
+      if (Object.keys(map).length < q.items.length) {
+        const area = document.getElementById(`q-interactive-area`);
+        if (area && !document.getElementById(`sort-warn`)) {
+          const warn = document.createElement(`div`);
+          warn.id = `sort-warn`;
+          warn.className = `inline-msg error`;
+          warn.style.marginTop = `var(--space-sm)`;
+          warn.textContent = `لطفاً سطل همه موارد را مشخص کن.`;
+          area.appendChild(warn);
+        }
+        return;
+      }
+      const isOk = q.items.every(function (it) { return map[it.id] === it.bin; });
+      submitQuestionResult(q, isOk, Object.assign({}, map));
+    }
+
+    /* --- Stage 5: Drag and Drop (with Tap fallback) Fill-in-the-Blank (Q21-Q30) --- */
+    function renderDnd(container, q, ans) {
+      const placed = ans && ans.submitted ? ans.userVal : (appState.drafts[q.id] || ``);
+      let blankCls = `drop-blank`;
+      if (ans && ans.submitted) {
+        blankCls += ans.isCorrect ? ` correct` : ` wrong`;
+      } else if (placed) {
+        blankCls += ` filled`;
+      }
+
+      const blankText = placed ? placed : `بکش و اینجا رها کن`;
+      let html = `
+        <div class="cards-hint">
+          <i data-lucide="move" aria-hidden="true"></i>
+          <span>یکی از ۳ مربع پایین را بکش و داخل جای خالی رها کن (یا روی مربع ضربه بزن)</span>
+        </div>
+        <div class="dnd-sentence-box">
+          <span>${q.before}</span>
+          <span id="dnd-dropzone-${q.id}" class="${blankCls}"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDropTile(event, ${q.id})"
+            onclick="clearDropTile(${q.id})">${blankText}</span>
+          <span>${q.after}</span>
+        </div>
+        <div class="drag-tiles-row">
+      `;
+
+      q.tiles.forEach(function (tileText) {
+        const isUsed = placed === tileText;
+        const dis = (ans && ans.submitted) || isUsed ? `disabled` : ``;
+        const dragAttr = (ans && ans.submitted) || isUsed ? `false` : `true`;
+        html += `<button type="button"
+          class="drag-tile ${isUsed ? `used` : ``}"
+          draggable="${dragAttr}"
+          ${dis}
+          ondragstart="handleDragStart(event, '${tileText}')"
+          onclick="tapPlaceTile(${q.id}, '${tileText}')">
+          ${tileText}
+        </button>`;
+      });
+
+      html += `</div>`;
+      if (!ans || !ans.submitted) {
+        html += `<button type="button" class="btn btn-primary" onclick="checkDndAnswer(${q.id})">بررسی جای خالی</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    let currentDraggedTile = ``;
+
+    function handleDragStart(event, tileText) {
+      currentDraggedTile = tileText;
+      if (event.dataTransfer) {
+        event.dataTransfer.setData(`text/plain`, tileText);
+        event.dataTransfer.effectAllowed = `move`;
+      }
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      if (event.currentTarget) event.currentTarget.classList.add(`drag-over`);
+    }
+
+    function handleDragLeave(event) {
+      if (event.currentTarget) event.currentTarget.classList.remove(`drag-over`);
+    }
+
+    function handleDropTile(event, qId) {
+      event.preventDefault();
+      if (event.currentTarget) event.currentTarget.classList.remove(`drag-over`);
+      if (appState.answers[qId] && appState.answers[qId].submitted) return;
+      const val = (event.dataTransfer && event.dataTransfer.getData(`text/plain`)) || currentDraggedTile;
+      if (val) {
+        appState.drafts[qId] = val;
+        currentDraggedTile = ``;
+        renderQuestion();
+      }
+    }
+
+    function tapPlaceTile(qId, tileText) {
+      if (appState.answers[qId] && appState.answers[qId].submitted) return;
+      appState.drafts[qId] = tileText;
+      renderQuestion();
+    }
+
+    function clearDropTile(qId) {
+      if (appState.answers[qId] && appState.answers[qId].submitted) return;
+      if (appState.drafts[qId]) {
+        appState.drafts[qId] = ``;
+        renderQuestion();
+      }
+    }
+
+    function checkDndAnswer(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const placed = appState.drafts[qId] || ``;
+      if (!placed) {
+        const area = document.getElementById(`q-interactive-area`);
+        if (area && !document.getElementById(`dnd-warn`)) {
+          const warn = document.createElement(`div`);
+          warn.id = `dnd-warn`;
+          warn.className = `inline-msg error`;
+          warn.style.marginTop = `var(--space-sm)`;
+          warn.textContent = `لطفاً ابتدا یکی از مربع‌ها را داخل جای خالی بگذار.`;
+          area.appendChild(warn);
+        }
+        return;
+      }
+      submitQuestionResult(q, placed === q.correctTile, placed);
+    }
+
+    /* ================================================================
+       QUIZ NAVIGATION & COMPLETION LOCK
+    ================================================================ */
+    function goPrevQuestion() {
+      if (appState.quizFinished) return;
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function goNextQuestion() {
+      if (appState.quizFinished) return;
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        appState.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      appState.quizFinished = true;
+      persistState();
+
+      const quizScreen = document.getElementById(`screen-quiz`);
+      const reportScreen = document.getElementById(`screen-report`);
+      if (quizScreen) quizScreen.classList.add(`hidden`);
+      if (reportScreen) reportScreen.classList.remove(`hidden`);
+
+      renderReportCard();
+    }
+
+    /* ================================================================
+       REPORT CARD, REWARDS & CONFETTI
+    ================================================================ */
+    function computeStats() {
+      let correct = 0;
+      QUESTIONS.forEach(function (q) {
+        if (appState.answers[q.id] && appState.answers[q.id].isCorrect) {
+          correct += 1;
+        }
+      });
+      const wrong = QUESTIONS.length - correct;
+      const score20 = Math.round(((correct / QUESTIONS.length) * 20) * 10) / 10;
+      return { correct: correct, wrong: wrong, score20: score20, coins: appState.coins };
+    }
+
+    function renderReportCard() {
+      const stats = computeStats();
+      const nameEl = document.getElementById(`report-student-name`);
+      const metaEl = document.getElementById(`report-student-meta`);
+      const attemptTag = document.getElementById(`report-attempt-tag`);
+      const statC = document.getElementById(`stat-correct`);
+      const statW = document.getElementById(`stat-wrong`);
+      const statS = document.getElementById(`stat-score`);
+      const statCo = document.getElementById(`stat-coins`);
+
+      if (nameEl) nameEl.textContent = appState.studentName;
+      if (metaEl) metaEl.textContent = `کلاس ${appState.studentClass} — کارنامه نهایی ۳۰ سؤال علوم تجربی ششم (درس ۱ تا ۳)`;
+      if (attemptTag) attemptTag.textContent = attemptOrdinalFa(appState.attemptsCount);
+      if (statC) statC.textContent = toFa(stats.correct) + ` از ۳۰`;
+      if (statW) statW.textContent = toFa(stats.wrong);
+      if (statS) statS.textContent = toFa(stats.score20);
+      if (statCo) statCo.textContent = toFa(stats.coins);
+
+      renderRewards(stats.coins);
+      refreshIcons();
+    }
+
+    function renderRewards(coins) {
+      const grid = document.getElementById(`rewards-grid`);
+      const inst = document.getElementById(`reward-instruction`);
+      if (!grid) return;
+
+      if (coins === 0 && inst) {
+        inst.innerHTML = `فعلاً سکه‌ای جمع نکردی؛ در تلاش بعدی سکه‌های بیشتری بگیر تا جوایز باز شوند!`;
+      }
+
+      let html = ``;
+      REWARDS.forEach(function (r) {
+        const isChosen = appState.selectedPrize === r.id;
+        // Unlocked if student earned at least minCoins AND hasn't chosen a different prize yet
+        const meetsCoins = coins >= r.minCoins;
+        const isLockedByChoice = Boolean(appState.selectedPrize && !isChosen);
+        const isUnlocked = meetsCoins && !isLockedByChoice && !appState.selectedPrize;
+        const isTierMatch = coins >= r.minCoins && coins <= r.maxCoins;
+
+        let cls = `reward-card`;
+        if (isChosen) cls += ` chosen`;
+        else if (isUnlocked) cls += ` unlocked`;
+        else cls += ` locked`;
+        if (isTierMatch && !appState.selectedPrize) cls += ` tier-match`;
+
+        let statusText = `قفل (نیاز به حداقل ` + toFa(r.minCoins) + ` سکه)`;
+        if (isChosen) statusText = `انتخاب شد!`;
+        else if (isLockedByChoice) statusText = `قفل شد`;
+        else if (isTierMatch) statusText = `مخصوص سطح سکه شما — انتخاب کن`;
+        else if (isUnlocked) statusText = `قابل انتخاب`;
+
+        html += `<button type="button" class="${cls}" ${isUnlocked ? `` : `disabled`} onclick="choosePrize('${r.id}')">
+          <span class="reward-tier-pill">${r.rangeLabel}</span>
+          ${getRewardSvg(r.id, 78)}
+          <div class="reward-name">${r.title}</div>
+          <div style="font-size:0.8rem; font-weight:700; color: var(--on-surface-variant);">${statusText}</div>
+        </button>`;
+      });
+
+      grid.innerHTML = html;
+
+      // Render spotlight if chosen
+      const spot = document.getElementById(`prize-spotlight`);
+      if (spot && appState.selectedPrize) {
+        const chosenObj = REWARDS.find(function (r) { return r.id === appState.selectedPrize; });
+        if (chosenObj) {
+          spot.classList.remove(`hidden`);
+          const sIcon = document.getElementById(`spotlight-icon`);
+          const sTitle = document.getElementById(`spotlight-title`);
+          const sDesc = document.getElementById(`spotlight-desc`);
+          if (sIcon) sIcon.innerHTML = getRewardSvg(chosenObj.id, 96);
+          if (sTitle) sTitle.textContent = chosenObj.title;
+          if (sDesc) sDesc.textContent = `تبریک پسر گلم! با ${toFa(coins)} سکه برنده ${chosenObj.title} شدی.`;
+        }
+      }
+    }
+
+    function choosePrize(prizeId) {
+      if (appState.selectedPrize) return; // Only 1 prize allowed
+      appState.selectedPrize = prizeId;
+      persistState();
+      renderRewards(appState.coins);
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      canvas.classList.remove(`hidden`);
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const styles = getComputedStyle(document.documentElement);
+      const palette = [
+        styles.getPropertyValue(`--primary`).trim() || `#0069c2`,
+        styles.getPropertyValue(`--tertiary`).trim() || `#f59e0b`,
+        styles.getPropertyValue(`--positive`).trim() || `#15803d`,
+        styles.getPropertyValue(`--secondary`).trim() || `#4338ca`,
+        styles.getPropertyValue(`--tertiary-bright`).trim() || `#38bdf8`
+      ];
+
+      const pieces = [];
+      for (let i = 0; i < 130; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 240,
+          w: 8 + Math.random() * 8,
+          h: 10 + Math.random() * 10,
+          vx: -2.5 + Math.random() * 5,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: -0.1 + Math.random() * 0.2,
+          color: palette[i % palette.length]
+        });
+      }
+
+      let frameCount = 0;
+      let animId = 0;
+      function tick() {
+        frameCount += 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frameCount < 160) {
+          animId = requestAnimationFrame(tick);
+        } else {
+          cancelAnimationFrame(animId);
+          canvas.classList.add(`hidden`);
+        }
+      }
+      tick();
+    }
+
+    /* ================================================================
+       TEACHER SHARING (PNG / BALE / LINK)
+    ================================================================ */
+    function buildReportText() {
+      const stats = computeStats();
+      const prizeObj = REWARDS.find(function (r) { return r.id === appState.selectedPrize; });
+      const prizeName = prizeObj ? prizeObj.title : `انتخاب نشده`;
+      return [
+        `📘 کارنامه آزمون علوم تجربی ششم (درس ۱ تا ۳)`,
+        `👤 نام دانش‌آموز: ${appState.studentName}`,
+        `🏫 کلاس: ${appState.studentClass}`,
+        `🔒 وضعیت ثبت: ${attemptOrdinalFa(appState.attemptsCount)}`,
+        `✅ پاسخ درست: ${toFa(stats.correct)} از ۳۰`,
+        `❌ پاسخ نادرست: ${toFa(stats.wrong)}`,
+        `🏆 نمره نهایی: ${toFa(stats.score20)} از ۲۰`,
+        `🪙 کل سکه‌ها: ${toFa(stats.coins)} سکه`,
+        `🎁 جایزه انتخابی: ${prizeName}`,
+        `— تهیه و تنظیم: فروزان شاه اویسی`
+      ].join(`\n`);
+    }
+
+    function showShareFeedback(msg, previewText) {
+      const statusBox = document.getElementById(`share-status-box`);
+      const prevBox = document.getElementById(`share-preview-box`);
+      if (statusBox) {
+        statusBox.textContent = msg;
+        statusBox.classList.remove(`hidden`);
+      }
+      if (prevBox) {
+        if (previewText) {
+          prevBox.textContent = previewText;
+          prevBox.classList.remove(`hidden`);
+        } else {
+          prevBox.classList.add(`hidden`);
+        }
+      }
+    }
+
+    async function copyTextSafe(txt) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(txt);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      return false;
+    }
+
+    async function shareViaBale() {
+      const text = buildReportText();
+      const copied = await copyTextSafe(text);
+      const msg = copied
+        ? `متن کارنامه برای پیام‌رسان بله کپی شد! کافیست وارد پیام‌رسان بله شوید و آن را برای معلم خود ارسال (Paste) کنید.`
+        : `متن آماده ارسال در پیام‌رسان بله در پایین نمایش داده شد؛ آن را انتخاب و کپی کنید و در بله برای معلم بفرستید.`;
+      showShareFeedback(msg, text);
+    }
+
+    async function copyReportLink() {
+      const stats = computeStats();
+      const prizeObj = REWARDS.find(function (r) { return r.id === appState.selectedPrize; });
+      const payload = {
+        n: appState.studentName,
+        c: appState.studentClass,
+        a: appState.attemptsCount,
+        ok: stats.correct,
+        no: stats.wrong,
+        s: stats.score20,
+        co: stats.coins,
+        p: prizeObj ? prizeObj.title : ``
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const base = window.location.href.split(`#`)[0];
+      const linkStr = base + `#karnameh=` + encoded;
+      const copied = await copyTextSafe(linkStr);
+      const msg = copied
+        ? `لینک کارنامه با موفقیت کپی شد! می‌توانید آن را برای معلم ارسال کنید.`
+        : `لینک کارنامه آماده شد؛ از کادر پایین آن را کپی کنید.`;
+      showShareFeedback(msg, linkStr);
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radii = Array.isArray(r) ? r : [r, r, r, r];
+      const tl = radii[0], tr = radii[1], br = radii[2], bl = radii[3];
+      ctx.beginPath();
+      ctx.moveTo(x + tl, y);
+      ctx.lineTo(x + w - tr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + tr);
+      ctx.lineTo(x + w, y + h - br);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+      ctx.lineTo(x + bl, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - bl);
+      ctx.lineTo(x, y + tl);
+      ctx.quadraticCurveTo(x, y, x + tl, y);
+      ctx.closePath();
+    }
+
+    function downloadReportPng() {
+      const stats = computeStats();
+      const prizeObj = REWARDS.find(function (r) { return r.id === appState.selectedPrize; });
+      const prizeName = prizeObj ? prizeObj.title : `انتخاب نشده`;
+
+      const styles = getComputedStyle(document.documentElement);
+      const bgCol = styles.getPropertyValue(`--background`).trim() || `#eef7ff`;
+      const cardCol = styles.getPropertyValue(`--surface-container-low`).trim() || `#ffffff`;
+      const primaryCol = styles.getPropertyValue(`--primary`).trim() || `#0069c2`;
+      const inkCol = styles.getPropertyValue(`--on-surface`).trim() || `#0f2942`;
+      const mutedCol = styles.getPropertyValue(`--on-surface-variant`).trim() || `#3b5978`;
+      const posCol = styles.getPropertyValue(`--positive`).trim() || `#15803d`;
+      const errCol = styles.getPropertyValue(`--error`).trim() || `#c53030`;
+      const goldCol = styles.getPropertyValue(`--gold-deep`).trim() || `#b45309`;
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 900;
+      canvas.height = 760;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      // Background
+      ctx.fillStyle = bgCol;
+      ctx.fillRect(0, 0, 900, 760);
+
+      // Card container
+      ctx.fillStyle = cardCol;
+      drawRoundedRect(ctx, 45, 45, 810, 670, 28);
+      ctx.fill();
+
+      // Header band
+      ctx.fillStyle = primaryCol;
+      drawRoundedRect(ctx, 45, 45, 810, 120, [28, 28, 0, 0]);
+      ctx.fill();
+
+      ctx.direction = `rtl`;
+      ctx.textAlign = `center`;
+      ctx.fillStyle = cardCol;
+      ctx.font = `800 32px Vazirmatn, sans-serif`;
+      ctx.fillText(`کارنامه آزمون علوم تجربی ششم (درس ۱ تا ۳)`, 450, 102);
+      ctx.font = `600 20px Vazirmatn, sans-serif`;
+      ctx.fillText(`دانش‌آموز: ${appState.studentName}  |  کلاس: ${appState.studentClass}  |  ${attemptOrdinalFa(appState.attemptsCount)}`, 450, 142);
+
+      // 4 Stat boxes
+      const boxes = [
+        { label: `پاسخ‌های درست`, val: `${toFa(stats.correct)} از ۳۰`, col: posCol, x: 635 },
+        { label: `پاسخ‌های نادرست`, val: `${toFa(stats.wrong)}`, col: errCol, x: 445 },
+        { label: `نمره نهایی (از ۲۰)`, val: `${toFa(stats.score20)}`, col: primaryCol, x: 255 },
+        { label: `کل سکه‌ها`, val: `${toFa(stats.coins)} سکه`, col: goldCol, x: 65 }
+      ];
+      boxes.forEach(function (b) {
+        ctx.fillStyle = bgCol;
+        drawRoundedRect(ctx, b.x, 215, 175, 140, 18);
+        ctx.fill();
+        ctx.fillStyle = mutedCol;
+        ctx.font = `700 18px Vazirmatn, sans-serif`;
+        ctx.fillText(b.label, b.x + 87, 260);
+        ctx.fillStyle = b.col;
+        ctx.font = `900 34px Vazirmatn, sans-serif`;
+        ctx.fillText(b.val, b.x + 87, 320);
+      });
+
+      // Prize box
+      ctx.fillStyle = bgCol;
+      drawRoundedRect(ctx, 90, 410, 720, 150, 22);
+      ctx.fill();
+      ctx.fillStyle = inkCol;
+      ctx.font = `700 22px Vazirmatn, sans-serif`;
+      ctx.fillText(`جایزه انتخاب‌شده دانش‌آموز:`, 450, 465);
+      ctx.fillStyle = primaryCol;
+      ctx.font = `900 34px Vazirmatn, sans-serif`;
+      ctx.fillText(prizeName, 450, 520);
+
+      // Footer signature
+      ctx.fillStyle = mutedCol;
+      ctx.font = `600 18px Vazirmatn, sans-serif`;
+      ctx.fillText(`تهیه و تنظیم: فروزان شاه اویسی`, 450, 665);
+
+      const dataUrl = canvas.toDataURL(`image/png`);
+      const base64 = dataUrl.split(`,`)[1];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: `karnameh-olom6.png`
+        });
+      } else {
+        const a = document.createElement(`a`);
+        a.href = dataUrl;
+        a.download = `karnameh-olom6.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      showShareFeedback(`تصویر PNG کارنامه با موفقیت آماده و دانلود شد!`, ``);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
